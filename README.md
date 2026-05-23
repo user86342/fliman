@@ -25,7 +25,7 @@ pip install py7zr
 ```
 - Run the script `python fliman.py`
 
-By default the script will read and index the collection. This may take a while at the very first run. Then default browser will be started to display the UI.
+The script will read and index the collection. This may take a while at the very first run. Then default browser will be started to display the UI.
 For server mode, set the HOST variable: `HOST="0.0.0.0"`
 Exit - Ctrl+C
 
