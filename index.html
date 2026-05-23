@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>The Library Catalog</title>
+	<link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAC6ElEQVRYhe2WTUjUQRjGn5n/f/bTz1bRTAtTFF1dEjW3FjJBK0vRqCAyCKS6REFQFyPBg12kogjpEEQJQUEHiQgPhZSBEdihoE+CytavxHJ3XXd3dreDubW7rsxsShD+jjPzzPvwzjvvDLDCP4YAoJKaQIxx2X3mDOyssw6tzckUWvzm3afp/oEXjQAckcFLi/Nu2qylxTLBHQ4X1LqajWU2a6mQoOvyrQeEEEcwGIycCigK/dJ6cFeLjAH7yIRc2qamHGMLBAcAuGbcY36/X2Y7AJLnlphkWBVrTqfTmihVlteAtcJso5SmRo4TAmVThXkbIdLx5QzYrBZTSVFuGyW/Q1FKkJaWcqC5YUuFfHhJAxqmovPs0ZOV5UXdTFUtiqIU5udmn+nqOHY1zZQc3zW8eO5EUPQWzBMIBGAfnQxyzoNrVqdTxtR4YsM+MoG4lJRSZGelE8w1sr9CBQDO/bjb249Zj1dIVGYpgKUkDx8+DmNg8KWQRqEUe5qqYdDrog34OEfPnT5MfY9scAtz5FAjLCV5ePv+M67duCek0TAVO2qrogyEasDpciNWk4lEq2HQaBh8nGN2VixrAJBg1OOPCxReAwlGvfBG8zBVBUuIrwDniVJ7fRz4lQjGFBBC4PNxBAJi2aGUgDEVXh9fNKNMVaMNeL0c+1vb8WPaCRCC61fasC4nA6fbu/F86LWQgfINhbjQeRwthzswOj4Zc133+VMwpSaGG1AUit0N1XB7PACApCQDggDqa6tgMecJGcjKNIFSir1NW+FwumOuy0hPBec8vka0VEg/x8tB6Ah67z+BwzkjJMpfnw1rpRmPHg9h2D4eGieEYF9zDXRajZwBQgh6bvfh68g3IVFjvQ3WSjP6Hg7i6bNXoXFFoWjYvlnKQKgGXDNu4avGmAqdVgP3rAd+f/gf1WjQhTWbxQhrREaDfCPS67TSmkhUECCen8ySQAhIQX7OpZTkRLHcLzEewdd3hf+bn9rD3p3Hpg9GAAAAAElFTkSuQmCC" />
+	<style>
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			max-width: 100%; 
+			margin: 20px;
+			padding: 0;
+			background-color: #f4f6f8;
+			color: #333;
+		}
+
+		h2 {
+			margin-top: 10px;
+			color: #1e293b;
+		}
+
+		.search-container {
+			display: flex;
+			flex-wrap: wrap; 
+			gap: 15px;
+			margin-bottom: 25px;
+			background: white;
+			padding: 20px;
+			border-radius: 8px;
+			box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+		}
+
+		.input-group {
+			flex: 1 1 280px; 
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+		}
+
+		.input-group label {
+			font-size: 0.9rem;
+			font-weight: 600;
+			color: #475569;
+		}
+
+		input {
+			padding: 12px;
+			font-size: 16px;
+			border: 1px solid #cbd5e1;
+			border-radius: 6px;
+			background-color: #f8fafc;
+			transition: all 0.2s ease;
+		}
+
+		input:focus {
+			outline: none;
+			border-color: #3b82f6;
+			background-color: #fff;
+			box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+		}
+
+		select {
+			padding: 12px;
+			font-size: 16px;
+			border: 1px solid #cbd5e1;
+			border-radius: 6px;
+			background-color: #f8fafc;
+			color: #333;
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
+
+		select:focus {
+			outline: none;
+			border-color: #3b82f6;
+			background-color: #fff;
+			box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+		}
+
+		select:disabled {
+			background-color: #e2e8f0;
+			color: #94a3b8;
+			cursor: not-allowed;
+		}
+
+		.table-wrapper {
+			width: 100%;
+			overflow: hidden; 
+		}
+		
+		table {
+			width: 100%;
+			table-layout: fixed; 
+			border-collapse: collapse;
+			background: white;
+			border-radius: 8px;
+			overflow: hidden;
+			box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+		}
+		
+		th, td {
+			padding: 14px 15px;
+			border-bottom: 1px solid #e2e8f0;
+			overflow-wrap: break-word;
+			word-wrap: break-word;
+			word-break: break-word; 
+			vertical-align: top;
+		}
+
+		th {
+			background-color: #1e293b;
+			color: #f8fafc;
+			font-weight: 600;
+		}
+
+		.download-btn {
+			display: inline-block;
+			padding: 6px 12px;
+			background-color: #bfdcf2;
+			color: black;
+			text-decoration: none;
+			border-radius: 4px;
+			font-size: 0.85rem;
+			font-weight: 500;
+			transition: background-color 0.2s;
+		}
+		.download-btn:hover {
+			background-color: #1d4ed8;
+			color: white;
+		}
+
+		th:nth-child(1), td:nth-child(1) { width: 28%; } /* Author */
+		th:nth-child(2), td:nth-child(2) { width: 48%; } /* Title */
+		th:nth-child(3), td:nth-child(3) { width: 8%; } /* Year */
+		th:nth-child(4), td:nth-child(4) { width: 8%; } /* Language */
+		th:nth-child(5), td:nth-child(5) { width: 8%; } /* Download Button */
+		
+		th:nth-child(3), td:nth-child(3),
+		th:nth-child(4), td:nth-child(4),
+		th:nth-child(5), td:nth-child(5){
+			text-align: center;
+		}
+		
+		tr:hover { 
+			background-color: #f8fafc; 
+		}
+		
+		#status { 
+			font-size: 0.95rem; 
+			font-weight: 500; 
+			margin-bottom: 15px; 
+			padding: 10px;
+			border-radius: 6px;
+			display: inline-block;
+		}
+	</style>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/sql-wasm.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+
+	<h2 id="main-title">📚 The Library Catalog</h2>
+	<div id="status">Starting download of database...</div>
+
+	<div class="search-container">
+		<div class="input-group">
+			<label for="authorInput">Author contains:</label>
+			<input type="text" id="authorInput" placeholder="Type author name..." disabled>
+		</div>
+		<div class="input-group">
+			<label for="titleInput">Title contains:</label>
+			<input type="text" id="titleInput" placeholder="Type title..." disabled>
+		</div>
+		<div class="input-group">
+			<label for="langSelect">Language:</label>
+			<select id="langSelect" disabled>
+				<option value="">All Languages</option>
+			</select>
+		</div>
+	</div>
+
+	<table>
+		<thead>
+			<tr>
+				<th>Author</th>
+				<th>Title</th>
+				<th>Language</th>
+				<th>Year</th>
+				<th>Download</th>
+			</tr>
+		</thead>
+		<tbody id="resultsBody">
+			<tr><td colspan="2" style="text-align:center; color:#999;">Please wait for the database to load.</td></tr>
+		</tbody>
+	</table>
+
+	<script>
+		let db = null;
+		const ZIP_FILENAME = "database.zip";
+
+		async function initDatabase() {
+			const statusDiv = document.getElementById('status');
+			const mainTitle =  document.getElementById('main-title');
+			try {
+				const config = {
+					locateFile: filename => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/${filename}`
+				};
+				
+				const SQL = await initSqlJs(config);
+				
+				statusDiv.innerText = "⏳ Downloading compressed database archive...";
+				const response = await fetch(ZIP_FILENAME);
+				if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+				
+				const zipArrayBuffer = await response.arrayBuffer();
+				
+				statusDiv.innerText = "📦 Extracting database archive in browser memory...";
+				const zip = await JSZip.loadAsync(zipArrayBuffer);
+				
+				const dbFileKey = Object.keys(zip.files)[0];
+				if (!dbFileKey) throw new Error("The zip archive is empty!");
+				
+				const dbBytes = await zip.files[dbFileKey].async("uint8array");
+				
+				statusDiv.innerText = "⚙️ Indexing database rows...";
+				db = new SQL.Database(dbBytes);
+				
+				statusDiv.innerText = "⚡ Database Ready! Instant live search active.";
+				statusDiv.style.color = "#27ae60";
+				
+				populateLanguageDropdown();
+
+				try {
+					const stmt = db.prepare("SELECT VALUE_COL FROM tb_collection_info WHERE ID_COL = 3;");
+					while (stmt.step()) {
+						const row = stmt.get();
+						const titleValue = row[0];
+						if(titleValue){
+							mainTitle.innerText = "📚 " + titleValue;
+							break;
+						}
+					}
+					stmt.free();
+				} catch (e) {
+					console.error("Failed to get title: ", e);
+				}
+
+				
+				const authorInput = document.getElementById('authorInput');
+				const titleInput = document.getElementById('titleInput');
+				const langSelect = document.getElementById('langSelect');
+				authorInput.disabled = false;
+				titleInput.disabled = false;
+				langSelect.disabled = false;
+				
+				authorInput.addEventListener('input', runLiveQuery);
+				titleInput.addEventListener('input', runLiveQuery);
+				langSelect.addEventListener('change', runLiveQuery);
+				
+				runLiveQuery();
+
+			} catch (err) {
+				statusDiv.innerText = "❌ Error: " + err.message;
+				statusDiv.style.color = "#c0392b";
+				console.error(err);
+			}
+		}
+
+		function populateLanguageDropdown() {
+			const langSelect = document.getElementById('langSelect');
+			const query = "SELECT DISTINCT lang_col FROM tb_catalog WHERE lang_col IS NOT NULL AND lang_col != '' ORDER BY lang_col;";
+			
+			try {
+				const stmt = db.prepare(query);
+				while (stmt.step()) {
+					const row = stmt.get();
+					const langValue = row[0];
+					
+					const option = document.createElement('option');
+					option.value = langValue;
+					option.textContent = langValue;
+					if (langValue === "ru") {
+						option.selected = true;
+					}
+					langSelect.appendChild(option);
+				}
+				stmt.free();
+			} catch (e) {
+				console.error("Failed to populate languages: ", e);
+			}
+		}
+
+		function runLiveQuery() {
+			if (!db) return;
+
+			const authorVal = document.getElementById('authorInput').value;
+			const titleVal = document.getElementById('titleInput').value;
+			const langVal = document.getElementById('langSelect').value;
+			const tbody = document.getElementById('resultsBody');
+			
+			const langCriteria = langVal === "" ? "%" : langVal;
+			
+			const query = `
+				SELECT author_col, title_col, lang_col, year_col, id, ext_col
+				FROM tb_catalog 
+				WHERE author_col LIKE :author 
+				  AND title_col LIKE :title
+				  AND lang_col LIKE :lang
+				LIMIT 100
+			`;
+			
+			try {
+				const stmt = db.prepare(query);
+				stmt.bind({
+					':author': `%${authorVal}%`,
+					':title': `%${titleVal}%`,
+					':lang': langCriteria
+				});
+				
+				tbody.innerHTML = '';
+				let rowCount = 0;
+				
+				while(stmt.step()) {
+					rowCount++;
+					const row = stmt.get();
+					const tr = document.createElement('tr');
+					const author = row[0] || 'Unknown';
+					const title  = row[1] || 'Untitled';
+					const year   = row[2] || '—';
+					const lang   = row[3] || '—';
+					const bookId = row[4];
+					const ext = row[5] || 'file';
+					
+					tr.innerHTML = `
+						<td>${author}</td>
+						<td>${title}</td>
+						<td>${year}</td>
+						<td>${lang}</td>
+						<td>
+							<a href="/download?id=${bookId}" class="download-btn" download>💾 ${ext}</a>
+						</td>
+					`;
+					
+					tbody.appendChild(tr);
+				}
+				
+				stmt.free();
+
+				if (rowCount === 0) {
+					tbody.innerHTML = '<tr><td colspan="2" style="text-align:center; color:#999;">No matching books found.</td></tr>';
+				}
+			} catch (e) {
+				console.error("Query Error: ", e);
+			}
+		}
+
+		window.onload = initDatabase;
+	</script>
+</body>
+</html>
